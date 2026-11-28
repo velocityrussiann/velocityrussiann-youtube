@@ -326,7 +326,11 @@ Return ONLY a JSON array:
     except json.JSONDecodeError:
         import ast
 
-        data = ast.literal_eval(content)
+        try:
+            data = ast.literal_eval(content)
+        except Exception:
+            print("[content] RAW:", repr(content[:800]))
+            raise
     if not isinstance(data, list):
         raise ValueError("AI did not return a JSON array")
     return data
